@@ -33,27 +33,39 @@
 
             <button type="submit">Search</button>
 
+            <p id="searchError" role="alert"></p>
+
         </form>
 
         <!-- Current Weather -->
 
         <section class="current-weather">
 
-            <h2>Chennai, India</h2>
+            <h2 id="cityName">Chennai, India</h2>
 
-            <div class="weather-icon">☀️</div>
+            <div class="weather-icon" id="weatherIcon">☀️</div>
 
-            <p class="current-temp">30°C</p>
+            <p class="current-temp" id="currentTemp">30°C</p>
 
-            <p class="condition">Sunny</p>
+            <p class="condition" id="condition">Sunny</p>
 
             <div class="weather-details">
 
-                <p>💨 Wind Speed: 12 km/h</p>
+                <p>💨 Wind Speed:
+                    <span id="windSpeed">12</span> km/h
+                </p>
 
-                <p>💧 Humidity: 65%</p>
+                <p>💧 Humidity:
+                    <span id="humidity">65</span>%
+                </p>
 
             </div>
+
+            <!-- Temperature Toggle -->
+
+            <button type="button" id="tempToggle">
+                Switch to °F
+            </button>
 
         </section>
 
@@ -63,49 +75,9 @@
 
             <h2>7 Days Forecast</h2>
 
-            <div class="forecast-container">
+            <div class="forecast-container" id="forecastContainer">
 
-                <div class="forecast-card">
-                    <h3>Monday</h3>
-                    <p>☀️</p>
-                    <p>32°C / 26°C</p>
-                </div>
-
-                <div class="forecast-card">
-                    <h3>Tuesday</h3>
-                    <p>🌤️</p>
-                    <p>31°C / 25°C</p>
-                </div>
-
-                <div class="forecast-card">
-                    <h3>Wednesday</h3>
-                    <p>☁️</p>
-                    <p>29°C / 24°C</p>
-                </div>
-
-                <div class="forecast-card">
-                    <h3>Thursday</h3>
-                    <p>🌧️</p>
-                    <p>28°C / 23°C</p>
-                </div>
-
-                <div class="forecast-card">
-                    <h3>Friday</h3>
-                    <p>⛅</p>
-                    <p>30°C / 25°C</p>
-                </div>
-
-                <div class="forecast-card">
-                    <h3>Saturday</h3>
-                    <p>☀️</p>
-                    <p>33°C / 27°C</p>
-                </div>
-
-                <div class="forecast-card">
-                    <h3>Sunday</h3>
-                    <p>🌤️</p>
-                    <p>31°C / 26°C</p>
-                </div>
+                <!-- JavaScript will create 7 forecast cards here -->
 
             </div>
 
