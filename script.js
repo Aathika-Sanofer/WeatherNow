@@ -21,55 +21,22 @@ const forecastData = [
 
 // Weather Data for Different Cities
 const cityWeatherData = {
-    chennai: {
-        city: "Chennai",
-        country: "India",
-        temperature: 30,
-        condition: "Sunny",
-        humidity: 65,
-        windSpeed: 12
-    },
+    chennai: sampleWeather,
+    madurai: { city: "Madurai", country: "India", temperature: 34, condition: "Sunny", humidity: 55, windSpeed: 10 },
+    coimbatore: { city: "Coimbatore", country: "India", temperature: 27, condition: "Cloudy", humidity: 70, windSpeed: 8 },
+    bengaluru: { city: "Bengaluru", country: "India", temperature: 25, condition: "Rainy", humidity: 80, windSpeed: 15 },
+    trichy: { city: "Trichy", country: "India", temperature: 32, condition: "Sunny", humidity: 60, windSpeed: 11 }
+};
 
-    madurai: {
-        city: "Madurai",
-        country: "India",
-        temperature: 34,
-        condition: "Sunny",
-        humidity: 55,
-        windSpeed: 10
-    },
-
-    coimbatore: {
-        city: "Coimbatore",
-        country: "India",
-        temperature: 27,
-        condition: "Cloudy",
-        humidity: 70,
-        windSpeed: 8
-    },
-
-    bengaluru: {
-        city: "Bengaluru",
-        country: "India",
-        temperature: 25,
-        condition: "Rainy",
-        humidity: 80,
-        windSpeed: 15
-    },
-
-    trichy: {
-        city: "Trichy",
-        country: "India",
-        temperature: 32,
-        condition: "Sunny",
-        humidity: 60,
-        windSpeed: 11
-    }
+// Other spellings of city names
+const cityAliases = {
+    bangalore: "bengaluru",
+    tiruchirappalli: "trichy",
+    kovai: "coimbatore"
 };
 
 // 3. Get Weather Emoji
 function getWeatherEmoji(condition) {
-
     const weatherEmojis = {
         "Sunny": "☀️",
         "Cloudy": "☁️",
@@ -80,8 +47,9 @@ function getWeatherEmoji(condition) {
     return weatherEmojis[condition] || "🌡️";
 }
 
-// 4. Store Temperature Unit
+// 4. Store Temperature Unit and Current City
 let currentUnit = "C";
+let currentWeather = sampleWeather;   // FIX: this was missing
 
 // 5. Convert Celsius to Fahrenheit
 function toFahrenheit(celsius) {
@@ -90,7 +58,6 @@ function toFahrenheit(celsius) {
 
 // 6. Format Temperature
 function formatTemperature(celsius) {
-
     if (currentUnit === "F") {
         return toFahrenheit(celsius).toFixed(1) + "°F";
     }
@@ -100,38 +67,21 @@ function formatTemperature(celsius) {
 
 // 7. Render Current Weather
 function renderCurrent(data) {
-
-    document.getElementById("cityName").textContent =
-        data.city + ", " + data.country;
-
-    document.getElementById("weatherIcon").textContent =
-        getWeatherEmoji(data.condition);
-
-    document.getElementById("currentTemp").textContent =
-        formatTemperature(data.temperature);
-
-    document.getElementById("condition").textContent =
-        data.condition;
-
-    document.getElementById("windSpeed").textContent =
-        data.windSpeed;
-
-    document.getElementById("humidity").textContent =
-        data.humidity;
+    document.getElementById("cityName").textContent = data.city + ", " + data.country;
+    document.getElementById("weatherIcon").textContent = getWeatherEmoji(data.condition);
+    document.getElementById("currentTemp").textContent = formatTemperature(data.temperature);
+    document.getElementById("condition").textContent = data.condition;
+    document.getElementById("windSpeed").textContent = data.windSpeed;
+    document.getElementById("humidity").textContent = data.humidity;
 }
 
 // 8. Render Seven Days Forecast
 function renderForecast(data) {
-
-    const forecastContainer =
-        document.getElementById("forecastContainer");
-
+    const forecastContainer = document.getElementById("forecastContainer");
     forecastContainer.innerHTML = "";
 
     data.forEach(function(day) {
-
         const card = document.createElement("div");
-
         card.className = "forecast-card";
 
         card.innerHTML = `
@@ -141,27 +91,43 @@ function renderForecast(data) {
         `;
 
         forecastContainer.appendChild(card);
-
     });
 }
 
 // 9. Temperature Toggle Button
 document.getElementById("tempToggle").addEventListener("click", function() {
-
-    if (currentUnit === "C") {
-        currentUnit = "F";
-        this.textContent = "Switch to °C";
-    } else {
-        currentUnit = "C";
-        this.textContent = "Switch to °F";
-    }
+    currentUnit = currentUnit === "C" ? "F" : "C";
+    this.textContent = currentUnit === "C" ? "Switch to °F" : "Switch to °C";
 
     renderCurrent(currentWeather);
     renderForecast(forecastData);
-
 });
 
+// 10. City Search
+document.querySelector(".search-form").addEventListener("submit", function(event) {
+    event.preventDefault();   // stops page reload
 
+    const input = document.getElementById("city");
+    const errorBox = document.getElementById("searchError");
+    let city = input.value.trim().toLowerCase();
+
+    if (city === "") {
+        errorBox.textContent = "Please enter a city name.";
+        return;
+    }
+
+    city = cityAliases[city] || city;
+
+    if (!Object.prototype.hasOwnProperty.call(cityWeatherData, city)) {
+        errorBox.textContent = "City not found. Try Chennai, Madurai, Coimbatore, Bengaluru or Trichy.";
+        return;
+    }
+
+    errorBox.textContent = "";
+    currentWeather = cityWeatherData[city];
+    renderCurrent(currentWeather);
+    input.value = "";
+});
 
 // 11. Initialize Weather Dashboard
 renderCurrent(currentWeather);
