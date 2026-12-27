@@ -8,7 +8,7 @@
 
 /* 2. Root Font Size */
 html {
-    font-size: clamp(20px, 0.85vw, 25px);
+    font-size: clamp(15px, 0.75vw, 25px);
 }
 
 /* 3. Body */
