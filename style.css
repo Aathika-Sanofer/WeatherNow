@@ -8,7 +8,7 @@
 
 /* 2. Root Font Size */
 html {
-    font-size: clamp(10px, 0.60vw, 15px);
+    font-size: clamp(10px, 0.5325vw, 16px);
 }
 
 /* 3. Body */
@@ -81,7 +81,6 @@ header p {
     background: #1d4ed8;
 }
 
-/* 7. Search Error */
 #searchError {
     width: 100%;
     text-align: center;
@@ -93,7 +92,7 @@ header p {
     display: none;
 }
 
-/* 8. Saved Cities Section */
+/* 7. Saved Cities Section */
 .saved-cities-section {
     background: white;
     padding: 3rem;
@@ -128,20 +127,11 @@ header p {
     border-radius: 2rem;
     font-size: 1.8rem;
     font-weight: bold;
+    cursor: pointer;
 }
 
 .saved-city-chip:hover {
     background: #dbeafe;
-}
-
-/* Saved City Name Button */
-.saved-city-chip button:first-child {
-    border: none;
-    background: transparent;
-    color: #2563eb;
-    font-size: 1.8rem;
-    font-weight: bold;
-    cursor: pointer;
 }
 
 /* Remove Saved City Button */
@@ -157,14 +147,7 @@ header p {
     color: #991b1b;
 }
 
-/* Keyboard Accessibility */
-.saved-city-chip button:focus-visible,
-.remove-city-btn:focus-visible {
-    outline: 3px solid #2563eb;
-    outline-offset: 3px;
-}
-
-/* 9. Current Weather Card */
+/* 8. Current Weather Card */
 .current-weather {
     background: white;
     text-align: center;
@@ -195,12 +178,6 @@ header p {
     background: #1d4ed8;
 }
 
-#saveCityBtn:disabled {
-    background: #64748b;
-    cursor: not-allowed;
-}
-
-/* Weather Icon */
 .weather-icon {
     font-size: 9.6rem;
     margin-bottom: 2rem;
@@ -217,7 +194,7 @@ header p {
     margin: 2rem 0 3.5rem;
 }
 
-/* 10. Weather Details */
+/* 9. Weather Details */
 .weather-details {
     display: flex;
     justify-content: center;
@@ -225,7 +202,7 @@ header p {
     font-size: 2.4rem;
 }
 
-/* 11. Temperature Toggle */
+/* 10. Temperature Toggle */
 #tempToggle {
     margin-top: 3rem;
     padding: 1.4rem 2.8rem;
@@ -241,21 +218,21 @@ header p {
     background: #334155;
 }
 
-/* 12. Forecast Section */
+/* 11. Forecast Section */
 .forecast-section h2 {
     text-align: center;
     font-size: 3.6rem;
     margin-bottom: 3rem;
 }
 
-/* Forecast Container */
+/* 12. Forecast Container */
 .forecast-container {
     display: grid;
     grid-template-columns: repeat(7, minmax(0, 1fr));
     gap: 2.2rem;
 }
 
-/* Forecast Cards */
+/* 13. Forecast Cards */
 .forecast-card {
     background: white;
     text-align: center;
@@ -280,21 +257,21 @@ header p {
     font-size: 3.2rem;
 }
 
-/* 13. Footer */
+/* 14. Footer */
 footer {
     text-align: center;
     font-size: 2.4rem;
     padding: 8rem 0 6rem;
 }
 
-/* 14. Tablet Responsive Design */
+/* 15. Tablet Responsive Design */
 @media (max-width: 1000px) {
     .forecast-container {
         grid-template-columns: repeat(4, 1fr);
     }
 }
 
-/* 15. Mobile Responsive Design */
+/* 16. Mobile Responsive Design */
 @media (max-width: 600px) {
     html {
         font-size: 10px;
