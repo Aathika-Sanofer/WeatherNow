@@ -1,32 +1,48 @@
+
+/* 1. Global Reset */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-/* 1rem = screenshot-la 10px */
+/* 2. Root Font Size */
 html {
-    font-size: 0.5325vw;
+    font-size: clamp(20px, 0.85vw, 25px);
 }
 
+/* 3. Body */
 body {
     font-family: Arial, sans-serif;
     background: #eaf2ff;
     color: #1e293b;
+    min-height: 100vh;
     padding: 4.5rem 0 0;
 }
 
+/* 4. Main Container */
 .container {
     width: 88%;
-    margin: auto;
+    margin: 0 auto;
 }
 
-/* HEADER */
-header { text-align: center; margin-bottom: 4.5rem; }
-header h1 { font-size: 5.2rem; color: #2563eb; margin-bottom: 1.5rem; }
-header p { font-size: 2.4rem; }
+/* 5. Header */
+header {
+    text-align: center;
+    margin-bottom: 4.5rem;
+}
 
-/* SEARCH */
+header h1 {
+    font-size: 5.2rem;
+    color: #2563eb;
+    margin-bottom: 1.5rem;
+}
+
+header p {
+    font-size: 2.4rem;
+}
+
+/* 6. Search Form */
 .search-form {
     display: flex;
     justify-content: center;
@@ -36,7 +52,10 @@ header p { font-size: 2.4rem; }
     margin-bottom: 4.5rem;
 }
 
-.search-form label { font-size: 2.3rem; font-weight: bold; }
+.search-form label {
+    font-size: 2.3rem;
+    font-weight: bold;
+}
 
 .search-form input {
     width: 37.5rem;
@@ -58,6 +77,11 @@ header p { font-size: 2.4rem; }
     cursor: pointer;
 }
 
+.search-form button:hover {
+    background: #1d4ed8;
+}
+
+/* 7. Search Error */
 #searchError {
     width: 100%;
     text-align: center;
@@ -65,23 +89,135 @@ header p { font-size: 2.4rem; }
     font-size: 1.8rem;
 }
 
-#searchError:empty { display: none; }
+#searchError:empty {
+    display: none;
+}
 
-/* CURRENT WEATHER */
+/* 8. Saved Cities Section */
+.saved-cities-section {
+    background: white;
+    padding: 3rem;
+    border-radius: 2rem;
+    margin-bottom: 4rem;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+}
+
+.saved-cities-section h2 {
+    font-size: 3rem;
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.saved-cities-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+
+/* Saved City Chips */
+.saved-city-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.2rem 1.8rem;
+    background: #eaf2ff;
+    color: #2563eb;
+    border: 1px solid #bfdbfe;
+    border-radius: 2rem;
+    font-size: 1.8rem;
+    font-weight: bold;
+}
+
+.saved-city-chip:hover {
+    background: #dbeafe;
+}
+
+/* Saved City Name Button */
+.saved-city-chip button:first-child {
+    border: none;
+    background: transparent;
+    color: #2563eb;
+    font-size: 1.8rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Remove Saved City Button */
+.remove-city-btn {
+    border: none;
+    background: transparent;
+    color: #dc2626;
+    font-size: 2rem;
+    cursor: pointer;
+}
+
+.remove-city-btn:hover {
+    color: #991b1b;
+}
+
+/* Keyboard Accessibility */
+.saved-city-chip button:focus-visible,
+.remove-city-btn:focus-visible {
+    outline: 3px solid #2563eb;
+    outline-offset: 3px;
+}
+
+/* 9. Current Weather Card */
 .current-weather {
     background: white;
     text-align: center;
     padding: 5rem 2rem;
     border-radius: 2.2rem;
-    box-shadow: 0 5px 18px rgba(0,0,0,0.08);
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.08);
     margin-bottom: 7rem;
 }
 
-.current-weather h2 { font-size: 4.2rem; margin-bottom: 3rem; }
-.weather-icon { font-size: 9.6rem; margin-bottom: 2rem; }
-.current-temp { font-size: 8rem; font-weight: bold; color: #2563eb; }
-.condition { font-size: 3rem; margin: 2rem 0 3.5rem; }
+.current-weather h2 {
+    font-size: 4.2rem;
+    margin-bottom: 2rem;
+}
 
+/* Save City Button */
+#saveCityBtn {
+    padding: 1.3rem 2.5rem;
+    font-size: 1.8rem;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 1rem;
+    cursor: pointer;
+    margin-bottom: 2.5rem;
+}
+
+#saveCityBtn:hover {
+    background: #1d4ed8;
+}
+
+#saveCityBtn:disabled {
+    background: #64748b;
+    cursor: not-allowed;
+}
+
+/* Weather Icon */
+.weather-icon {
+    font-size: 9.6rem;
+    margin-bottom: 2rem;
+}
+
+.current-temp {
+    font-size: 8rem;
+    font-weight: bold;
+    color: #2563eb;
+}
+
+.condition {
+    font-size: 3rem;
+    margin: 2rem 0 3.5rem;
+}
+
+/* 10. Weather Details */
 .weather-details {
     display: flex;
     justify-content: center;
@@ -89,6 +225,7 @@ header p { font-size: 2.4rem; }
     font-size: 2.4rem;
 }
 
+/* 11. Temperature Toggle */
 #tempToggle {
     margin-top: 3rem;
     padding: 1.4rem 2.8rem;
@@ -100,42 +237,104 @@ header p { font-size: 2.4rem; }
     cursor: pointer;
 }
 
-/* FORECAST */
+#tempToggle:hover {
+    background: #334155;
+}
+
+/* 12. Forecast Section */
 .forecast-section h2 {
     text-align: center;
     font-size: 3.6rem;
     margin-bottom: 3rem;
 }
 
+/* Forecast Container */
 .forecast-container {
     display: grid;
     grid-template-columns: repeat(7, minmax(0, 1fr));
     gap: 2.2rem;
 }
 
+/* Forecast Cards */
 .forecast-card {
     background: white;
     text-align: center;
-    padding: 3.2rem 3rem;
+    padding: 3.2rem 2rem;
     border-radius: 2.2rem;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+    min-width: 0;
 }
 
-.forecast-card h3 { font-size: 2.4rem; }
-.forecast-card p { font-size: 3rem; margin-top: 1.8rem; }
+.forecast-card h3 {
+    font-size: 2.4rem;
+}
 
-/* FOOTER */
+.forecast-card p {
+    font-size: 3rem;
+    margin-top: 1.8rem;
+    line-height: 1.2;
+}
+
+.forecast-card .icon {
+    display: block;
+    font-size: 3.2rem;
+}
+
+/* 13. Footer */
 footer {
     text-align: center;
     font-size: 2.4rem;
     padding: 8rem 0 6rem;
 }
 
-/* MOBILE */
+/* 14. Tablet Responsive Design */
+@media (max-width: 1000px) {
+    .forecast-container {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* 15. Mobile Responsive Design */
 @media (max-width: 600px) {
-    html { font-size: 6px; }
-    .container { width: 94%; }
-    .search-form input { width: 100%; }
-    .weather-details { flex-direction: column; gap: 1.5rem; }
-    .forecast-container { grid-template-columns: repeat(2, 1fr); }
+    html {
+        font-size: 10px;
+    }
+
+    .container {
+        width: 94%;
+    }
+
+    .search-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .search-form input {
+        width: 100%;
+    }
+
+    .search-form button {
+        width: 100%;
+    }
+
+    .weather-details {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .forecast-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .saved-cities-section {
+        padding: 2rem;
+    }
+
+    .saved-cities-container {
+        gap: 1rem;
+    }
+
+    .forecast-card {
+        padding: 2rem 1rem;
+    }
 }

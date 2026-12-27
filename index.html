@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 
@@ -14,13 +15,13 @@
 
     <div class="container">
 
+        <!-- Header -->
         <header>
             <h1>🌤️ WeatherNow</h1>
             <p>Your Daily Weather Dashboard</p>
         </header>
 
         <!-- Search Section -->
-
         <form class="search-form">
 
             <label for="city">Search Your City</label>
@@ -29,20 +30,50 @@
                 type="text"
                 id="city"
                 placeholder="Enter city name"
+                autocomplete="off"
+                aria-label="Enter city name"
             >
 
             <button type="submit">Search</button>
 
-            <p id="searchError" role="alert"></p>
+            <p
+                id="searchError"
+                role="alert"
+                aria-live="polite">
+            </p>
 
         </form>
-        
 
-        <!-- Current Weather -->
+        <!-- Saved Cities Section -->
+        <section class="saved-cities-section">
 
+            <h2>❤️ Saved Cities</h2>
+
+            <div
+                id="savedCitiesContainer"
+                class="saved-cities-container"
+                aria-live="polite">
+
+                <!-- JavaScript will display saved cities here -->
+
+            </div>
+
+        </section>
+
+        <!-- Current Weather Section -->
         <section class="current-weather">
 
             <h2 id="cityName">Chennai, India</h2>
+
+            <!-- Save City Button -->
+            <button
+                type="button"
+                id="saveCityBtn"
+                aria-label="Save current city to favourites">
+
+                ❤️ Save City
+
+            </button>
 
             <div class="weather-icon" id="weatherIcon">☀️</div>
 
@@ -50,20 +81,22 @@
 
             <p class="condition" id="condition">Sunny</p>
 
+            <!-- Weather Details -->
             <div class="weather-details">
 
-                <p>💨 Wind Speed:
+                <p>
+                    💨 Wind Speed:
                     <span id="windSpeed">12</span> km/h
                 </p>
 
-                <p>💧 Humidity:
+                <p>
+                    💧 Humidity:
                     <span id="humidity">65</span>%
                 </p>
 
             </div>
 
             <!-- Temperature Toggle -->
-
             <button type="button" id="tempToggle">
                 Switch to °F
             </button>
@@ -71,12 +104,13 @@
         </section>
 
         <!-- Forecast Section -->
-
         <section class="forecast-section">
 
             <h2>7 Days Forecast</h2>
 
-            <div class="forecast-container" id="forecastContainer">
+            <div
+                class="forecast-container"
+                id="forecastContainer">
 
                 <!-- JavaScript will create 7 forecast cards here -->
 
@@ -84,13 +118,15 @@
 
         </section>
 
+        <!-- Footer -->
         <footer>
             <p>WeatherNow © 2026 | Weather Dashboard</p>
         </footer>
 
     </div>
 
-    <script src= "script.js" defer></script>
+    <script src="script.js" defer></script>
 
 </body>
 </html>
+```
