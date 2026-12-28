@@ -322,3 +322,29 @@ footer {
         gap: 1rem;
     }
 }
+/* One row forecast */
+.forecast-container {
+    display: grid;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(max-content, 1fr);
+    gap: clamp(6px, 0.9vw, 1.6rem);
+    overflow-x: auto;
+    padding-bottom: 1.5rem;
+}
+
+.forecast-card {
+    padding: 2.8rem 0.6rem;
+}
+
+.forecast-card h3 {
+    font-size: clamp(11px, 1.1vw, 2rem);
+}
+
+.forecast-card p {
+    font-size: clamp(11px, 0.95vw, 1.7rem);
+}
+
+.forecast-card .icon {
+    font-size: 2.8rem;
+}
