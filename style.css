@@ -246,26 +246,29 @@ header p {
 /* 12. Forecast Container */
 .forecast-container {
     display: grid;
-    grid-template-columns: repeat(7, minmax(0, 1fr));
-    gap: 1.6rem;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(max-content, 1fr);
+    gap: clamp(6px, 0.9vw, 1.6rem);
+    overflow-x: auto;
+    padding-bottom: 1.5rem;
 }
 
 /* 13. Forecast Cards */
 .forecast-card {
     background: white;
     text-align: center;
-    padding: 2.8rem 0.8rem;
+    padding: 2.8rem 0.6rem;
     border-radius: 2.2rem;
     box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
     min-width: 0;
 }
 
 .forecast-card h3 {
-    font-size: 2.2rem;
+    font-size: clamp(11px, 1.1vw, 2rem);
 }
 
 .forecast-card p {
-    font-size: 2rem;
+    font-size: clamp(11px, 0.95vw, 1.7rem);
     white-space: nowrap;
     margin-top: 1.8rem;
     line-height: 1.2;
@@ -273,7 +276,7 @@ header p {
 
 .forecast-card .icon {
     display: block;
-    font-size: 3.2rem;
+    font-size: 2.8rem;
 }
 
 /* 14. Footer */
@@ -283,20 +286,7 @@ footer {
     padding: 8rem 0 6rem;
 }
 
-/* 15. Tablet Responsive Design */
-@media (max-width: 1500px) {
-    .forecast-container {
-        grid-template-columns: repeat(4, 1fr);
-    }
-}
-
-@media (max-width: 850px) {
-    .forecast-container {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-/* 16. Mobile Responsive Design */
+/* 15. Mobile Responsive Design */
 @media (max-width: 600px) {
     html {
         font-size: 10px;
@@ -324,19 +314,11 @@ footer {
         gap: 1.5rem;
     }
 
-    .forecast-container {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
     .saved-cities-section {
         padding: 2rem;
     }
 
     .saved-cities-container {
         gap: 1rem;
-    }
-
-    .forecast-card {
-        padding: 2rem 1rem;
     }
 }
