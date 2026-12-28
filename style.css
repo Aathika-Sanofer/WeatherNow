@@ -247,25 +247,26 @@ header p {
 .forecast-container {
     display: grid;
     grid-template-columns: repeat(7, minmax(0, 1fr));
-    gap: 2.2rem;
+    gap: 1.6rem;
 }
 
 /* 13. Forecast Cards */
 .forecast-card {
     background: white;
     text-align: center;
-    padding: 3.2rem 2rem;
+    padding: 2.8rem 0.8rem;
     border-radius: 2.2rem;
     box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
     min-width: 0;
 }
 
 .forecast-card h3 {
-    font-size: 2.4rem;
+    font-size: 2.2rem;
 }
 
 .forecast-card p {
-    font-size: 3rem;
+    font-size: 2rem;
+    white-space: nowrap;
     margin-top: 1.8rem;
     line-height: 1.2;
 }
@@ -283,9 +284,15 @@ footer {
 }
 
 /* 15. Tablet Responsive Design */
-@media (max-width: 1000px) {
+@media (max-width: 1500px) {
     .forecast-container {
         grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+@media (max-width: 850px) {
+    .forecast-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
